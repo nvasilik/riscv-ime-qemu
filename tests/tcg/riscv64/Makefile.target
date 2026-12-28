@@ -38,6 +38,11 @@ run-test-zvvmtls-agnostic: test-zvvmtls
 	$(call run-test, $@, $(QEMU) $(QEMU_OPTS) $<)
 EXTRA_RUNS += run-test-zvvmtls-agnostic
 
+TESTS += test-zvvm-vtype
+test-zvvm-vtype: CFLAGS += -march=rv64gcv
+test-zvvm-vtype: LDFLAGS += -static
+run-test-zvvm-vtype: QEMU_OPTS += -cpu rv64,v=true,vlen=256,x-zvvm=true
+
 TESTS += test-zvvmm-int
 test-zvvmm-int: CFLAGS += -march=rv64gcv -Wno-unused-function
 test-zvvmm-int: LDFLAGS += -static
