@@ -1492,40 +1492,6 @@ RVVCALL(GEN_ZVVMM_VFMMACC_VV, vf8wmmacc_vv_f64_e5m2_e4m3, O8WOP_UUU_D, e5m2,
 
 /* ── Microscaling (MX) variants: vm=0, scale from v0 ────────────────────── */
 
-/* vfmmacc MX same-width */
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e4m3_mx, uint8_t, uint8_t, uint8_t,
-        uint8_t, uint8_t, e4m3, e4m3, e4m3)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e5m2_mx, uint8_t, uint8_t, uint8_t,
-        uint8_t, uint8_t, e5m2, e5m2, e5m2)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e5m2_from_e4m3_mx, uint8_t,
-        uint8_t, uint8_t, uint8_t, uint8_t, e4m3, e4m3, e5m2)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e4m3_from_e5m2_mx, uint8_t,
-        uint8_t, uint8_t, uint8_t, uint8_t, e5m2, e5m2, e4m3)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e4m3_e4m3_e5m2_mx, uint8_t,
-        uint8_t, uint8_t, uint8_t, uint8_t, e4m3, e5m2, e4m3)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e5m2_e4m3_e5m2_mx, uint8_t,
-        uint8_t, uint8_t, uint8_t, uint8_t, e4m3, e5m2, e5m2)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e4m3_e5m2_e4m3_mx, uint8_t,
-        uint8_t, uint8_t, uint8_t, uint8_t, e5m2, e4m3, e4m3)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_e5m2_e5m2_e4m3_mx, uint8_t,
-        uint8_t, uint8_t, uint8_t, uint8_t, e5m2, e4m3, e5m2)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_f16_mx, uint16_t, uint16_t,
-        uint16_t, uint16_t, uint16_t, f16, f16, f16)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_bf16_mx, uint16_t, uint16_t,
-        uint16_t, uint16_t, uint16_t, bf16, bf16, bf16)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_f16_f16_bf16_mx, uint16_t,
-        uint16_t, uint16_t, uint16_t, uint16_t, f16, bf16, f16)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_bf16_f16_bf16_mx, uint16_t,
-        uint16_t, uint16_t, uint16_t, uint16_t, f16, bf16, bf16)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_f16_bf16_f16_mx, uint16_t,
-        uint16_t, uint16_t, uint16_t, uint16_t, bf16, f16, f16)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_bf16_bf16_f16_mx, uint16_t,
-        uint16_t, uint16_t, uint16_t, uint16_t, bf16, f16, bf16)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_f32_mx, uint32_t, uint32_t,
-        uint32_t, uint32_t, uint32_t, f32, f32, f32)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfmmacc_vv_f64_mx, uint64_t, uint64_t,
-        uint64_t, uint64_t, uint64_t, f64, f64, f64)
-
 /* vfwmmacc MX widening (byte-aligned inputs) */
 RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_f16_e4m3_mx, uint16_t, uint8_t,
         uint8_t, uint8_t, uint8_t, e4m3, e4m3, f16)
@@ -1543,16 +1509,6 @@ RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_f16_e5m2_e4m3_mx, uint16_t,
         uint8_t, uint8_t, uint8_t, uint8_t, e5m2, e4m3, f16)
 RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_bf16_e5m2_e4m3_mx, uint16_t,
         uint8_t, uint8_t, uint8_t, uint8_t, e5m2, e4m3, bf16)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_f32_f16_mx, uint32_t, uint16_t,
-        uint16_t, uint16_t, uint16_t, f16, f16, f32)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_f32_bf16_mx, uint32_t, uint16_t,
-        uint16_t, uint16_t, uint16_t, bf16, bf16, f32)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_f32_f16_bf16_mx, uint32_t,
-        uint16_t, uint16_t, uint16_t, uint16_t, f16, bf16, f32)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_f32_bf16_f16_mx, uint32_t,
-        uint16_t, uint16_t, uint16_t, uint16_t, bf16, f16, f32)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfwmmacc_vv_f64_f32_mx, uint64_t, uint32_t,
-        uint32_t, uint32_t, uint32_t, f32, f32, f64)
 
 /* vfwmmacc MX 4-bit inputs (E2M1 only) */
 RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX_4BIT, vfwmmacc_vv_e4m3_e2m1_mx, uint8_t,
@@ -1571,14 +1527,6 @@ RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfqmmacc_vv_f32_e4m3_e5m2_mx, uint32_t,
         uint8_t, uint8_t, uint32_t, uint32_t, e4m3, e5m2, f32)
 RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfqmmacc_vv_f32_e5m2_e4m3_mx, uint32_t,
         uint8_t, uint8_t, uint32_t, uint32_t, e5m2, e4m3, f32)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfqmmacc_vv_f64_f16_mx, uint64_t, uint16_t,
-        uint16_t, uint64_t, uint64_t, f16, f16, f64)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfqmmacc_vv_f64_bf16_mx, uint64_t, uint16_t,
-        uint16_t, uint64_t, uint64_t, bf16, bf16, f64)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfqmmacc_vv_f64_f16_bf16_mx, uint64_t,
-        uint16_t, uint16_t, uint64_t, uint64_t, f16, bf16, f64)
-RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX, vfqmmacc_vv_f64_bf16_f16_mx, uint64_t,
-        uint16_t, uint16_t, uint64_t, uint64_t, bf16, f16, f64)
 
 /* vfqmmacc MX 4-bit inputs (E2M1 only) */
 RVVCALL(GEN_ZVVMM_VFMMACC_VV_MX_4BIT, vfqmmacc_vv_f16_e2m1_mx, uint16_t,
@@ -1609,9 +1557,6 @@ GEN_ZVVMM_VFIMMACC_VV(vfwimmacc_vv_f16_ss,  uint16_t, int8_t,  int8_t,  int64_t,
     f16)
 GEN_ZVVMM_VFIMMACC_VV(vfwimmacc_vv_bf16_ss, uint16_t, int8_t,  int8_t,  int64_t,
     bf16)
-/* I16 → F32 (sew=2, widening=2) */
-GEN_ZVVMM_VFIMMACC_VV(vfwimmacc_vv_f32_ss,  uint32_t, int16_t, int16_t, int64_t,
-    f32)
 
 /* vfqimmacc: signed integer inputs → FP accumulator, E8M0 MX */
 /* I4 nibble → F16/BF16 (sew=1, widening=4) */
@@ -1624,9 +1569,6 @@ GEN_ZVVMM_VFIMMACC_VV_4BIT(vfqimmacc_vv_bf16_ss, uint16_t, int32_t,
 /* I8 → F32 (sew=2, widening=4) */
 GEN_ZVVMM_VFIMMACC_VV(vfqimmacc_vv_f32_ss,  uint32_t, int8_t,  int8_t,  int64_t,
     f32)
-/* I16 → F64 (sew=3, widening=4) */
-GEN_ZVVMM_VFIMMACC_VV(vfqimmacc_vv_f64_ss,  uint64_t, int16_t, int16_t, int64_t,
-    f64)
 
 /* vf8wimmacc: signed integer inputs → FP accumulator, E8M0 MX (W=8) */
 /* I4 nibble → F32 (sew=2, widening=8) */
@@ -1782,6 +1724,10 @@ static bool zvvmm_macc_trans(DisasContext *s, arg_rmrr *a,
  * For FP MACC instructions, altfmt_a and altfmt_b select the input FP
  * formats (which may differ for mixed-input operations), while altfmt
  * independently selects the output/accumulator format.
+ *
+ * mx_fns holds the microscaled forms (vm=0). The spec defines them only
+ * for 4-bit and 8-bit inputs; every other entry is NULL and raises an
+ * illegal-instruction exception.
  */
 static bool zvvmm_fmacc_trans(DisasContext *s, arg_rmrr *a,
                               gen_helper_vmmacc * const fns[2][2][2][4],
@@ -1808,7 +1754,7 @@ static bool zvvmm_fmacc_trans(DisasContext *s, arg_rmrr *a,
 
         if (a->vm == 0) {
             /* Microscaling (MX) path: vm=0 with E8M0 scale from v0 */
-            if (!s->cfg_ptr->ext_zvvfmmmx) {
+            if (!mx_fns || !s->cfg_ptr->ext_zvvfmmmx) {
                 return false;
             }
             /* MX legality: EEW_C × λ ≥ pw (pw=16 bits for E8M0 paired) */
@@ -1911,9 +1857,8 @@ static bool trans_vwmmacc_vv(DisasContext *s, arg_rmrr *a)
     };
     /* vm=0: vfwimmacc — signed integer inputs, FP accumulator, E8M0 microscaled */
     static gen_helper_vmmacc * const mxint_fns[2][4] = {
-        /* altfmt = 0 (F16/F32) */
-        { NULL, gen_helper_vfwimmacc_vv_f16_ss,
-          gen_helper_vfwimmacc_vv_f32_ss, NULL },
+        /* altfmt = 0 (F16) */
+        { NULL, gen_helper_vfwimmacc_vv_f16_ss, NULL, NULL },
         /* altfmt = 1 (BF16) */
         { NULL, gen_helper_vfwimmacc_vv_bf16_ss, NULL, NULL }
     };
@@ -1956,10 +1901,9 @@ static bool trans_vqmmacc_vv(DisasContext *s, arg_rmrr *a)
     };
     /* vm=0: vfqimmacc — signed integer inputs, FP accumulator, E8M0 microscaled */
     static gen_helper_vmmacc * const mxint_fns[2][4] = {
-        /* altfmt = 0 (F16/F32/F64) */
+        /* altfmt = 0 (F16/F32) */
         { NULL, gen_helper_vfqimmacc_vv_f16_ss,
-          gen_helper_vfqimmacc_vv_f32_ss,
-          gen_helper_vfqimmacc_vv_f64_ss },
+          gen_helper_vfqimmacc_vv_f32_ss, NULL },
         /* altfmt = 1 (BF16) */
         { NULL, gen_helper_vfqimmacc_vv_bf16_ss, NULL, NULL }
     };
@@ -2054,43 +1998,8 @@ static bool trans_vfmmacc_vv(DisasContext *s, arg_rmrr *a)
           { CPU_CFG_OFFSET(ext_zvvfmmofp8), CPU_CFG_OFFSET(ext_zvvfmmbf16),
             0, 0 } }
     };
-    /*
-     * Spec commit 0e150889 (2026-06-18) removed Zvvxofp8mm / Zvvxnofp8mm
-     * (W=1 OFP8-MX -> OFP8) from the extension table.  The non-widening
-     * OFP8 -> OFP8 MX path is therefore reserved; all sew=0 (OFP8 accum)
-     * slots below must remain NULL.  The unscaled OFP8 path (vm=1) is
-     * unaffected and stays in the `fns` table above under Zvvofp8mm.
-     */
-    static gen_helper_vmmacc * const mx_fns[2][2][2][4] = {
-        /* altfmt_a = 0 */
-        {
-            /* altfmt_b = 0 */
-            {
-                { NULL, gen_helper_vfmmacc_vv_f16_mx,
-                  gen_helper_vfmmacc_vv_f32_mx,  gen_helper_vfmmacc_vv_f64_mx },
-                { NULL, NULL, NULL, NULL }
-            },
-            /* altfmt_b = 1 */
-            {
-                { NULL, gen_helper_vfmmacc_vv_f16_f16_bf16_mx, NULL, NULL },
-                { NULL, gen_helper_vfmmacc_vv_bf16_f16_bf16_mx, NULL, NULL }
-            }
-        },
-        /* altfmt_a = 1 */
-        {
-            /* altfmt_b = 0 */
-            {
-                { NULL, gen_helper_vfmmacc_vv_f16_bf16_f16_mx, NULL, NULL },
-                { NULL, gen_helper_vfmmacc_vv_bf16_bf16_f16_mx, NULL, NULL }
-            },
-            /* altfmt_b = 1 */
-            {
-                { NULL, NULL, NULL, NULL },
-                { NULL, gen_helper_vfmmacc_vv_bf16_mx, NULL, NULL }
-            }
-        }
-    };
-    return zvvmm_fmacc_trans(s, a, fns, mx_fns, ext_offsets, 1);
+    /* vm=0 is reserved: only the widening forms can be microscaled */
+    return zvvmm_fmacc_trans(s, a, fns, NULL, ext_offsets, 1);
 }
 
 static bool trans_vfwmmacc_vv(DisasContext *s, arg_rmrr *a)
@@ -2167,8 +2076,7 @@ static bool trans_vfwmmacc_vv(DisasContext *s, arg_rmrr *a)
             {
                 { gen_helper_vfwmmacc_vv_e4m3_e2m1_mx,
                   gen_helper_vfwmmacc_vv_f16_e4m3_mx,
-                  gen_helper_vfwmmacc_vv_f32_f16_mx,
-                  gen_helper_vfwmmacc_vv_f64_f32_mx },
+                  NULL, NULL },
                 { gen_helper_vfwmmacc_vv_e5m2_e2m1_mx,
                   gen_helper_vfwmmacc_vv_bf16_e4m3_mx,
                   NULL, NULL }
@@ -2177,7 +2085,7 @@ static bool trans_vfwmmacc_vv(DisasContext *s, arg_rmrr *a)
             {
                 { NULL,
                   gen_helper_vfwmmacc_vv_f16_e4m3_e5m2_mx,
-                  gen_helper_vfwmmacc_vv_f32_f16_bf16_mx, NULL },
+                  NULL, NULL },
                 { NULL,
                   gen_helper_vfwmmacc_vv_bf16_e4m3_e5m2_mx,
                   NULL, NULL }
@@ -2189,7 +2097,7 @@ static bool trans_vfwmmacc_vv(DisasContext *s, arg_rmrr *a)
             {
                 { NULL,
                   gen_helper_vfwmmacc_vv_f16_e5m2_e4m3_mx,
-                  gen_helper_vfwmmacc_vv_f32_bf16_f16_mx, NULL },
+                  NULL, NULL },
                 { NULL,
                   gen_helper_vfwmmacc_vv_bf16_e5m2_e4m3_mx,
                   NULL, NULL }
@@ -2198,7 +2106,7 @@ static bool trans_vfwmmacc_vv(DisasContext *s, arg_rmrr *a)
             {
                 { NULL,
                   gen_helper_vfwmmacc_vv_f16_e5m2_mx,
-                  gen_helper_vfwmmacc_vv_f32_bf16_mx, NULL },
+                  NULL, NULL },
                 { NULL,
                   gen_helper_vfwmmacc_vv_bf16_e5m2_mx,
                   NULL, NULL }
@@ -2270,15 +2178,13 @@ static bool trans_vfqmmacc_vv(DisasContext *s, arg_rmrr *a)
             /* altfmt_b = 0 */
             {
                 { NULL, gen_helper_vfqmmacc_vv_f16_e2m1_mx,
-                  gen_helper_vfqmmacc_vv_f32_e4m3_mx,
-                  gen_helper_vfqmmacc_vv_f64_f16_mx },
+                  gen_helper_vfqmmacc_vv_f32_e4m3_mx, NULL },
                 { NULL, gen_helper_vfqmmacc_vv_bf16_e2m1_mx, NULL, NULL }
             },
             /* altfmt_b = 1 (E3M0 B reserved) */
             {
                 { NULL, NULL,
-                  gen_helper_vfqmmacc_vv_f32_e4m3_e5m2_mx,
-                  gen_helper_vfqmmacc_vv_f64_f16_bf16_mx },
+                  gen_helper_vfqmmacc_vv_f32_e4m3_e5m2_mx, NULL },
                 { NULL, NULL, NULL, NULL }
             }
         },
@@ -2287,15 +2193,13 @@ static bool trans_vfqmmacc_vv(DisasContext *s, arg_rmrr *a)
             /* altfmt_b = 0 */
             {
                 { NULL, NULL,
-                  gen_helper_vfqmmacc_vv_f32_e5m2_e4m3_mx,
-                  gen_helper_vfqmmacc_vv_f64_bf16_f16_mx },
+                  gen_helper_vfqmmacc_vv_f32_e5m2_e4m3_mx, NULL },
                 { NULL, NULL, NULL, NULL }
             },
             /* altfmt_b = 1 */
             {
                 { NULL, NULL,
-                  gen_helper_vfqmmacc_vv_f32_e5m2_mx,
-                  gen_helper_vfqmmacc_vv_f64_bf16_mx },
+                  gen_helper_vfqmmacc_vv_f32_e5m2_mx, NULL },
                 { NULL, NULL, NULL, NULL }
             }
         }
